@@ -1,0 +1,33 @@
+<h2>Expense History #{{ expense_id }}</h2>
+
+{% if history %}
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Previous Status</th>
+        <th>New Status</th>
+        <th>Changed By</th>
+        <th>Remarks</th>
+        <th>Date</th>
+    </tr>
+
+    {% for item in history %}
+
+    <tr>
+        <td>{{ item.previous_status or 'New Expense' }}</td>
+        <td>{{ item.new_status }}</td>
+        <td>{{ item.changed_by_name }}</td>
+        <td>{{ item.remarks or '-' }}</td>
+        <td>{{ item.changed_at }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No history available.</p>
+
+{% endif %}

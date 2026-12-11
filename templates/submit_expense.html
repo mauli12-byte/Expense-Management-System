@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Expense</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+
+        <h3>Submit New Expense</h3>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label class="form-label">Expense Category</label>
+            <select name="category_id" class="form-select mb-3" required>
+                <option value="">Select Category</option>
+
+                {% for category in categories %}
+                    <option value="{{ category.category_id }}">
+                        {{ category.category_name }}
+                        (Limit: ₹{{ category.max_limit or 'Not specified' }})
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label class="form-label">Expense Date</label>
+            <input type="date" name="expense_date"
+                   class="form-control mb-3" required>
+
+            <label class="form-label">Purpose</label>
+            <textarea name="purpose" class="form-control mb-3"
+                      placeholder="Explain why this expense was incurred"
+                      required></textarea>
+
+            <label class="form-label">Amount (₹)</label>
+            <input type="number" name="amount"
+                   class="form-control mb-3"
+                   min="0.01" max="1000000" step="0.01" required>
+
+            <label class="form-label">Upload Bill</label>
+            <input type="file" name="bill"
+                   class="form-control mb-2"
+                   accept=".pdf,.jpg,.jpeg,.png" required>
+
+            <small class="text-muted">
+                Accepted formats: PDF, JPG, JPEG, PNG. Maximum size: 5 MB.
+            </small>
+
+            <button type="submit" class="btn btn-primary w-100 mt-4">
+                Submit Expense
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('user_dashboard') }}"
+           class="text-center mt-3">Back to Dashboard</a>
+
+    </div>
+
+</div>
+</body>
+</html>

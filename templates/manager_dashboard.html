@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand">Expense Management System</span>
+
+    <div class="text-white">
+        Welcome, {{ session['name'] }}
+
+        <a href="{{ url_for('logout') }}"
+           class="btn btn-danger btn-sm ms-3">
+            Logout
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h2>Manager Dashboard</h2>
+    <p>Review and manage assigned employee expenses.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Assigned Employees</h6>
+                <h2>{{ employee_stats.total_employees or 0 }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Total Expenses</h6>
+                <h2>{{ expense_stats.total_expenses or 0 }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Pending Requests</h6>
+                <h2>{{ expense_stats.pending_expenses or 0 }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Approved Expenses</h6>
+                <h2>{{ expense_stats.approved_expenses or 0 }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm p-3">
+                <h6>Rejected Expenses</h6>
+                <h2>{{ expense_stats.rejected_expenses or 0 }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm p-4 mt-3">
+
+        <h5>Expense Management</h5>
+
+        <p>Review employee requests, uploaded bills and expense history.</p>
+
+        <a href="{{ url_for('manager_expenses') }}"
+           class="btn btn-primary">
+            View Assigned Expenses
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Expense Requests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h2>All Employee Expense Requests</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+    <div class="table-responsive">
+    <table class="table table-bordered table-striped bg-white">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Expense ID</th>
+                <th>Employee</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Purpose</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Manager Remarks</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.expense_id }}</td>
+                <td>{{ expense.employee_name }}</td>
+                <td>{{ expense.category_name }}</td>
+                <td>{{ expense.expense_date }}</td>
+                <td>{{ expense.purpose }}</td>
+                <td>₹{{ expense.amount }}</td>
+                <td>{{ expense.status }}</td>
+                <td>{{ expense.manager_remarks or '-' }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8" class="text-center">
+                    No expense requests submitted yet.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+    </div>
+
+</div>
+</body>
+</html>
